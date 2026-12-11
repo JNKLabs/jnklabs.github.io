@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Trail: Logic Puzzle – JNK Labs</title>
+<meta name="description" content="Number Trail: connect the numbers, fill every square. 600 levels and a daily puzzle. Free on Google Play.">
+<meta property="og:title" content="Number Trail: Logic Puzzle">
+<meta property="og:description" content="Connect the numbers, fill every square. 600 levels and a daily puzzle. Free on Google Play.">
+<meta property="og:image" content="https://jnklabs.github.io/img/og-image.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/numbertrail-icon.png">
+<noscript><meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.jnklabs.numbertrail&amp;referrer=utm_source%3Dwebsite"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:'Outfit',system-ui,sans-serif; color:#eef1ff;
+         background:radial-gradient(circle at 30% 0%,#2b2f6b,#0f1226 70%); padding: 16px; box-sizing: border-box; }
+  .card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:28px; box-shadow:0 20px 50px rgba(0,0,0,.35); padding: 30px; max-width: 420px; width: 100%; text-align:center; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  h1 { font-weight:800; font-size: 34px; margin: 16px 0 6px; }
+  p { color:#aab1d6; line-height:1.5; margin: 0 0 18px; }
+  a.btn { display:inline-block; padding: 15px 28px; border-radius:999px; background:linear-gradient(90deg,#6a7bff,#b36bff); color:#fff; text-decoration:none;
+          font-weight:600; font-size: 18px; box-shadow:0 8px 22px rgba(122,107,255,.45); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="../img/numbertrail-icon.png" alt="Number Trail app icon">
+    <h1>Number Trail</h1>
+    <p>Opening Google Play…</p>
+    <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.jnklabs.numbertrail">Get it on Google Play</a>
+    <p id="tip" style="display:none;font-size:14px;margin:18px 0 0">Not opening? Tap <b>&#8942;</b> at the top right and choose <b>Open in external browser</b>.</p>
+  </main>
+<script>
+  // Short link for social posts and ads: jnklabs.github.io/numbertrail/?s=instagram&c=reel
+  // s / c become utm_source / utm_campaign in Play Console (Acquisition > Install referrers).
+  var q = new URLSearchParams(location.search);
+  var clean = function (v, d) { return (v || d).replace(/[^\w-]/g, '').slice(0, 40) || d; };
+  var ref = 'utm_source=' + clean(q.get('s'), 'instagram') + '&utm_medium=social&utm_campaign=' + clean(q.get('c'), 'numbertrail');
+  var id = 'com.jnklabs.numbertrail';
+  var web = 'https://play.google.com/store/apps/details?id=' + id + '&referrer=' + encodeURIComponent(ref);
+  document.getElementById('go').href = web;
+  if (/android/i.test(navigator.userAgent)) {
+    // In-app browsers (Instagram, Facebook) often block an automatic jump to another app, but allow it on a tap.
+    // So the button itself opens the Play Store app; the page also tries once by itself and then stays here (no
+    // redirect to the web Play page, which can't install from inside Instagram).
+    var market = 'market://details?id=' + id + '&referrer=' + encodeURIComponent(ref);
+    var intent = 'intent://details?id=' + id + '&referrer=' + encodeURIComponent(ref) +
+      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    var inApp = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+    var go = document.getElementById('go');
+    go.href = inApp ? market : intent;
+    document.querySelector('.card p').textContent = 'Tap the button to open Google Play';
+    if (inApp) document.getElementById('tip').style.display = 'block';
+    try { location.href = inApp ? market : intent; } catch (e) {}
+  } else {
+    location.replace(web);
+  }
+</script>
+</body>
+</html>
